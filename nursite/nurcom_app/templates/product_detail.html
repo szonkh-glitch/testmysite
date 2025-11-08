@@ -1,0 +1,138 @@
+<body>
+<div class="page-background">
+  <div class="product-card">
+      {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.product_name }}" class="product-image">
+      {% else %}
+          <div class="no-image">Нет изображения</div>
+      {% endif %}
+
+      <h2 class="product-title">{{ product.product_name }}</h2>
+
+      <div class="product-info">
+          <p><strong>💰 Цена:</strong> {{ product.product_price }} сом</p>
+          <p><strong>📞 Телефон:</strong> {{ product.phone_number }}</p>
+          <p><strong>📄 Описание:</strong> {{ product.description }}</p>
+
+          {% if product.product_type %}
+              <p><strong>Состояние:</strong> 🆕 Новый</p>
+          {% else %}
+              <p><strong>Состояние:</strong> ♻️ Б/У</p>
+          {% endif %}
+
+          <p class="date">📅 Добавлено: {{ product.created_date|date:"d.m.Y H:i" }}</p>
+      </div>
+
+      <a href="{% url 'product_list' %}" class="back-button">← Назад</a>
+  </div>
+</div>
+
+<style>
+/* 🌸 Мягкий фиолетово-розовый фон */
+.page-background {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #c77dff, #f7b2ff, #e0aaff);
+  background-size: 400% 400%;
+  animation: gradientFlow 10s ease infinite;
+  font-family: "Segoe UI", sans-serif;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💎 Карточка продукта */
+.product-card {
+  width: 450px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 0, 150, 0.4);
+  padding: 25px 30px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 35px rgba(255, 0, 150, 0.5);
+}
+
+/* 🖼️ Изображение товара */
+.product-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 15px rgba(255, 0, 150, 0.4);
+}
+
+.no-image {
+  width: 100%;
+  height: 200px;
+  background-color: #f8d7ff;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a008a;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Заголовок */
+.product-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #7b2cbf;
+  margin-bottom: 15px;
+}
+
+/* Информация */
+.product-info p {
+  text-align: left;
+  margin: 8px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.product-info strong {
+  color: #ff007f;
+}
+
+.date {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* 🔙 Кнопка "Назад" */
+.back-button {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  background-color: white;
+  border: 2px solid #ff0000;
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+.back-button:hover {
+  background-color: #ff0000;
+  color: white;
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.8);
+}
+</style>
+</body>
+

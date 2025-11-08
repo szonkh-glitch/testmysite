@@ -1,0 +1,91 @@
+<body>
+<div class="page-background">
+  <form method="post" enctype="multipart/form-data" class="product-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button type="submit" class="save-button">💾 Сохранить</button>
+  </form>
+
+  <a href="{% url 'product_list' %}" class="back-button">← Назад</a>
+</div>
+
+<style>
+/* 🌸 Мягкий фиолетово-розовый фон */
+.page-background {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #c77dff, #f7b2ff, #e0aaff);
+  background-size: 400% 400%;
+  animation: gradientFlow 10s ease infinite;
+}
+
+/* Анимация плавного переливания */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Форма */
+.product-form {
+  width: 400px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 25px 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 100, 255, 0.4);
+  font-family: "Segoe UI", sans-serif;
+  backdrop-filter: blur(8px);
+}
+
+.product-form p {
+  margin-bottom: 15px;
+}
+
+/* Кнопка сохранить */
+.save-button {
+  background-color: #ff3b3b;
+  border: 2px solid #ff0000;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 22px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.save-button:hover {
+  background-color: #ff0000;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.9);
+}
+
+/* Кнопка назад */
+.back-button {
+  display: inline-block;
+  margin-top: 25px;
+  text-decoration: none;
+  background-color: white;
+  border: 2px solid #ff0000;
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+.back-button:hover {
+  background-color: #ff0000;
+  color: white;
+  box-shadow: 0 0 18px rgba(255, 0, 0, 0.8);
+}
+</style>
+</body>

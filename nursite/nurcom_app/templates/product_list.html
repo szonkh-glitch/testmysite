@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все товары</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f9f9ff, #e6f0ff);
+            font-family: "Segoe UI", sans-serif;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            border-radius: 15px;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-title {
+            font-weight: 600;
+            color: #2b3d63;
+        }
+        .price {
+            color: #198754;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .no-image {
+            background-color: #ddd;
+            border-radius: 15px 15px 0 0;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <h1 class="text-center mb-4 text-primary fw-bold">Все товары</h1>
+
+    <div class="row g-4">
+        {% for i in products %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                {% if i.image %}
+                <img src="{{ i.image.url }}" class="card-img-top" alt="{{ i.product_name }}">
+                {% else %}
+                <div class="no-image">Нет изображения</div>
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="product-title"><a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a></h5>
+                    <p class="price">{{ i.product_price }} сом</p>
+                    <p class="text-muted mb-2">Добавлено: {{ i.created_date|date:"d.m.Y H:i" }}</p>
+                    <p class="text-secondary">{{ i.description|truncatechars:80 }}</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-center">
+                    <a href="#" class="btn btn-primary btn-sm">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<button class="red-button">
+  <a href="{% url 'product_create' %}">+ Добавить</a>
+</button>
+
+<style>
+.red-button {
+  background-color: #ff3b3b;
+  border: 2px solid #ff0000;
+  padding: 10px 22px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.red-button:hover {
+  background-color: #ff0000;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.9);
+  transform: scale(1.05);
+}
+
+.red-button a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.red-button a:hover {
+  color: white;
+}
+</style>
+
+</body>
+</html>
